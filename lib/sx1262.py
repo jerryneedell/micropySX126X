@@ -1,6 +1,5 @@
 from _sx126x import *
 from sx126x import SX126X
-
 _SX126X_PA_CONFIG_SX1262 = const(0x00)
 
 class SX1262(SX126X):
@@ -191,9 +190,9 @@ class SX1262(SX126X):
 
     def _receive(self, len_=0, timeout_en=False, timeout_ms=0):
         state = ERR_NONE
-        
+
         length = len_
-        
+
         if len_ == 0:
             length = SX126X_MAX_PACKET_LENGTH
 

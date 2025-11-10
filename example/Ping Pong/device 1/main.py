@@ -1,5 +1,6 @@
 from sx1262 import SX1262
 import time
+import board
 
 def cb(events):
     if events & SX1262.RX_DONE:
@@ -9,7 +10,9 @@ def cb(events):
     elif events & SX1262.TX_DONE:
         print('TX done.')
 
-sx = SX1262(spi_bus=1, clk=10, mosi=11, miso=12, cs=3, irq=20, rst=15, gpio=2)
+sx = SX1262(spi_bus=1, clk=board.GP10, mosi=board.GP11, miso=board.GP12, cs=board.GP3, irq=board.GP20, rst=board.GP15, gpio=board.GP2)
+
+
 
 # LoRa
 sx.begin(freq=923, bw=500.0, sf=12, cr=8, syncWord=0x12,
